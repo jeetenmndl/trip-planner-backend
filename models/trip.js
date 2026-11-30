@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+import mongoose, { mongo } from "mongoose";
 
 const expenseSchema = new mongoose.Schema(
     {
@@ -32,3 +32,49 @@ const budgetSchema = new mongoose.Schema(
     }
 )
 
+const tripSchema = new mongoose.Schema(
+    {
+        title: {
+            type: String,
+            required: true,
+            trim: true,
+        },
+        description: {
+            type: String,
+            trim: true,
+        },
+        startDate: {
+            type: Date,
+            required: true,
+        },
+        endDate: {
+            type: Date,
+            required: true,
+        },
+        destinations: [
+            {
+                type: String,
+                required: true,
+            }
+        ],
+        budget: budgetSchema,
+        user: {
+            type: mongoose.Schema.Types.ObjectId,
+            required: true,
+        },
+        collaborators: [
+            {
+                type: mongoose.Schema.Types.ObjectId,
+                required: true,
+            }
+        ]
+
+    },
+    {
+        timestamps: true,
+    }
+)
+
+const Trip = mongoose.model("Trip", tripSchema );
+
+export default Trip;
