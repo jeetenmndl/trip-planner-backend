@@ -24,4 +24,5 @@ const createUserValidator = [
         .withMessage("Email can not be empty")
         .isEmail()
         .withMessage("Email must be a valid email address")
+        
 ]
