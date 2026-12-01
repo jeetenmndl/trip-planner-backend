@@ -1,4 +1,6 @@
 import { body } from "express-validator";
+import User from "../models/user";
+import { ValidationError } from "../errors/validation";
 
 const createUserValidator = [
     body('name')
@@ -24,5 +26,46 @@ const createUserValidator = [
         .withMessage("Email can not be empty")
         .isEmail()
         .withMessage("Email must be a valid email address")
-        
+        .custom(async (value)=>{
+            const user = await User.findOne({email: value});
+
+            if(user){
+                throw new ValidationError("User already exists");
+            }
+
+            return true;
+        })
+]
+
+
+const updateUserValidator = [
+    body('name')
+        .optional()
+        .isAlpha()
+        .withMessage("Name can only contain letters")
+        .trim()
+        .escape(),
+    body('address')
+        .optional()
+        .isString()
+        .withMessage("Address must be a string")
+        .trim()
+        .escape(),
+    body('password')
+        .optional()
+        .isLength({min: 8})
+        .withMessage("Password must be at least 8 characters"),
+    body('email')
+        .optional()
+        .isEmail()
+        .withMessage("Email must be a valid email address")
+        .custom(async (value)=>{
+            const user = await User.findOne({email: value});
+
+            if(user){
+                throw new ValidationError("User already exists");
+            }
+
+            return true;
+        })
 ]
