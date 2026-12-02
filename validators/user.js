@@ -1,8 +1,9 @@
 import { body } from "express-validator";
 import User from "../models/user";
 import { ValidationError } from "../errors/validation";
+import { validate } from "./validate";
 
-const createUserValidator = [
+export const createUserValidator = [
     body('name')
         .notEmpty()
         .withMessage("Name can not be empty")
@@ -35,10 +36,14 @@ const createUserValidator = [
 
             return true;
         })
+        ,
+        validate
 ]
 
 
-const updateUserValidator = [
+
+
+export const updateUserValidator = [
     body('name')
         .optional()
         .isAlpha()
@@ -68,4 +73,7 @@ const updateUserValidator = [
 
             return true;
         })
+        ,
+        validate
 ]
+
