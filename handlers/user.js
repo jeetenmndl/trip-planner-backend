@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { createUserValidator } from "../validators/user";
-import { create, deleteById, getAll, getById, update } from "../services/user";
+import { createUserValidator, updateUserValidator } from "../validators/user.js";
+import { create, deleteById, getAll, getById, update } from "../services/user.js";
 
 
 export const USER_ROUTER = Router();
@@ -40,7 +40,7 @@ USER_ROUTER.get("/:id", async (req, res, next)=>{
     }
 })
 
-USER_ROUTER.patch("/:id", async (req, res, next)=>{
+USER_ROUTER.patch("/:id", updateUserValidator, async (req, res, next)=>{
     try{
         const users = await update(req.params.id, req.body);
         res.status(200).json(users);

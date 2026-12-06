@@ -1,5 +1,5 @@
 import { validationResult } from "express-validator"
-import { ValidationError } from "../errors/validation";
+import { ValidationError } from "../errors/validation.js";
 
 
 export const validate = (req, res, next)=>{
