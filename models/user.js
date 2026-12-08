@@ -35,6 +35,12 @@ userSchema.pre("save", async function(){
     }
 })
 
+userSchema.pre("findByIdAndUpdate", async function(){
+    if(this.getUpdate().isModified("password")){
+        this.getUpdate().password = await hash(this.getUpdate().password, 10);
+    }
+})
+
 const User = mongoose.model("User", userSchema);
 
 export default User;
