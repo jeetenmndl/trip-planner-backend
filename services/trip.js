@@ -1,5 +1,5 @@
-import { NotFoundError } from "../errors/notFound";
-import Trip from "../models/trip"
+import { NotFoundError } from "../errors/notFound.js";
+import Trip from "../models/trip.js"
 
 export const create = async (data) => {
     const result = await Trip.create(data);
