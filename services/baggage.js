@@ -1,6 +1,6 @@
-import { NotFoundError } from "../errors/notFound";
-import Baggage from "../models/baggage"
-import { getById } from "./trip";
+import { NotFoundError } from "../errors/notFound.js";
+import Baggage from "../models/baggage.js"
+import { getById } from "./trip.js";
 
 export const create = async (data, userId, tripId) => {
 
